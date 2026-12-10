@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: wiremit-api
+    ports:
+      - "8000:8000"
+    environment:
+      WIREMIT_DB_PATH: ${WIREMIT_DB_PATH:-/data/app.db}
+    volumes:
+      - wiremit_data:/data
+    restart: unless-stopped
+
+volumes:
+  wiremit_data:
